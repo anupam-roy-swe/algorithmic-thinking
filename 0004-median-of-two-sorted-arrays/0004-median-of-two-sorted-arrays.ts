@@ -1,5 +1,5 @@
 function findMedianSortedArrays(nums1: number[], nums2: number[]): number {
-  
+    // Always perform binary search on the smaller array to ensure O(log(min(m, n))) time
     if (nums1.length > nums2.length) {
         return findMedianSortedArrays(nums2, nums1);
     }
@@ -10,31 +10,33 @@ function findMedianSortedArrays(nums1: number[], nums2: number[]): number {
     let high = m;
 
     while (low <= high) {
- 
+        // Partition index for nums1 and corresponding partition index for nums2
         const partitionX = Math.floor((low + high) / 2);
         const partitionY = Math.floor((m + n + 1) / 2) - partitionX;
 
-      
-        const maxLeftX = (partitionX === 0) ? -Infinity : nums1[partitionX - 1];
-        const minRightX = (partitionX === m) ? Infinity : nums1[partitionX];
+        // Handle edge cases where partition falls at the start (0) or end (length) of an array
+        const maxLeftX = partitionX === 0 ? -Infinity : nums1[partitionX - 1];
+        const minRightX = partitionX === m ? Infinity : nums1[partitionX];
 
-        const maxLeftY = (partitionY === 0) ? -Infinity : nums2[partitionY - 1];
-        const minRightY = (partitionY === n) ? Infinity : nums2[partitionY];
+        const maxLeftY = partitionY === 0 ? -Infinity : nums2[partitionY - 1];
+        const minRightY = partitionY === n ? Infinity : nums2[partitionY];
 
-       
+        // Check if we have found the valid partition
         if (maxLeftX <= minRightY && maxLeftY <= minRightX) {
-           
-            if ((m + n) % 2 !== 0) {
+            // If combined length is even, return average of the two middle elements
+            if ((m + n) % 2 === 0) {
+                return (Math.max(maxLeftX, maxLeftY) + Math.min(minRightX, minRightY)) / 2;
+            } 
+            // If combined length is odd, return the max element on the left side
+            else {
                 return Math.max(maxLeftX, maxLeftY);
             }
-            
-            return (Math.max(maxLeftX, maxLeftY) + Math.min(minRightX, minRightY)) / 2;
         } 
-        
+        // Too far right in nums1; move partition left
         else if (maxLeftX > minRightY) {
             high = partitionX - 1;
         } 
-      
+        // Too far left in nums1; move partition right
         else {
             low = partitionX + 1;
         }
