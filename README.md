@@ -33,6 +33,7 @@
 ## String
 |  |
 | ------- |
+| [0008-string-to-integer-atoi](https://github.com/anupam-roy-swe/algorithmic-thinking/tree/master/0008-string-to-integer-atoi) |
 | [0012-integer-to-roman](https://github.com/anupam-roy-swe/algorithmic-thinking/tree/master/0012-integer-to-roman) |
 | [0030-substring-with-concatenation-of-all-words](https://github.com/anupam-roy-swe/algorithmic-thinking/tree/master/0030-substring-with-concatenation-of-all-words) |
 ## Linked List
